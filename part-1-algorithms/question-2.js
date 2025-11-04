@@ -22,7 +22,15 @@
  */
 function countCharacterFrequency(text) {
   // TODO: Implement your solution here
+  if (typeof text !== 'string') return {}
+  const frequency = {}
+  for (let char of text) {
+    frequency[char] = (frequency[char] || 0) + 1;
+  }
+  return frequency
 }
 
 // Export for testing
 export { countCharacterFrequency };
+
+console.log(countCharacterFrequency("Hello world!"))
