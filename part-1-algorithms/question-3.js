@@ -30,7 +30,34 @@
  */
 function makeCounter(initialValue = 0) {
   // TODO: Implement your solution here
+  if (typeof initialValue !== 'number' || isNaN(initialValue)) {
+    initialValue = 0
+  }
+  let value = initialValue
+  return {
+    get() {
+      return value
+    },
+    increment() {
+      value += 1
+      return value
+    },
+    decrement() {
+      value -= 1
+      return value
+    },
+    reset() {
+      value = initialValue
+      return value
+    }
+  }
 }
 
 // Export for testing
 export { makeCounter };
+
+const counter = makeCounter();
+console.log(counter.get()); 
+console.log(counter.increment());
+console.log(counter.decrement());
+console.log(counter.reset());
